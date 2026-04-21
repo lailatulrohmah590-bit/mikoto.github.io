@@ -1,0 +1,209 @@
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --accent: #f97316;
+    --bg-light: #f1f5f9;
+    --bg-section-dark: #e2e8f0;
+    --text-dark: #0f172a;
+    --text-sub: #475569;
+    --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Global Reset --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+a { text-decoration: none !important; }
+
+body { 
+    font-family: 'Manrope', sans-serif; 
+    background-color: var(--bg-light); 
+    color: var(--text-dark); 
+    line-height: 1.6;
+}
+
+/* --- Navigation --- */
+nav {
+    position: fixed; top: 0; width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    padding: 10px 8%; 
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+    min-height: 130px;
+}
+
+.logo { display: flex; align-items: center; gap: 20px; }
+.logo img { 
+    height: 110px; 
+    width: auto; 
+    object-fit: contain; 
+    transition: transform 0.3s ease;
+}
+.logo:hover img { transform: scale(1.05); }
+
+.logo-text b { 
+    color: var(--primary-dark); 
+    font-size: 1.8rem; 
+    font-family: 'Plus Jakarta Sans'; 
+    text-transform: uppercase; 
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.nav-links { display: flex; gap: 30px; }
+.nav-links a { color: var(--text-dark); font-weight: 700; transition: 0.3s; }
+.nav-links a:hover { color: var(--primary); }
+
+.btn-cta-nav {
+    background: var(--accent); color: white !important; 
+    padding: 12px 30px; border-radius: 15px;
+    font-weight: 800; font-size: 1rem; transition: 0.3s;
+}
+
+/* --- Hero Section --- */
+.hero {
+    padding: 240px 8% 140px; 
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.8) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(30, 64, 175, 0.9) 0%, transparent 50%),
+        linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+    color: white;
+    display: flex; align-items: center; gap: 60px;
+    min-height: 95vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    bottom: -2px; left: 0; width: 100%; height: 120px;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23e2e8f0" fill-opacity="1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,250.7C960,235,1056,181,1152,165.3C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+    background-size: cover;
+}
+
+.hero-content { flex: 1.2; z-index: 2; }
+.hero-content h1 { 
+    font-size: clamp(2.2rem, 5.5vw, 4.5rem); 
+    font-family: 'Plus Jakarta Sans'; font-weight: 800; 
+    line-height: 1.1; margin-bottom: 30px;
+    text-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+.hero-content p { 
+    font-size: 1.2rem; margin-bottom: 45px; 
+    opacity: 0.9; max-width: 650px; font-weight: 500;
+}
+
+.hero-btns { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+
+.btn-cta { 
+    background: var(--accent); color: white !important; padding: 20px 40px; border-radius: 15px;
+    font-weight: 800; display: inline-flex; align-items: center; gap: 12px; transition: 0.3s;
+    box-shadow: 0 10px 25px rgba(249, 115, 22, 0.4);
+}
+
+.btn-location { 
+    background: white; color: var(--primary-dark) !important; padding: 20px 40px; border-radius: 15px;
+    font-weight: 800; display: inline-flex; align-items: center; gap: 12px; transition: 0.3s;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.btn-cta:hover, .btn-location:hover { transform: translateY(-5px); box-shadow: 0 20px 35px rgba(0,0,0,0.2); }
+
+.hero-image { flex: 1; display: flex; justify-content: center; z-index: 2; }
+.hero-image img { 
+    width: 100%; max-width: 550px; border-radius: 50px; 
+    border: 12px solid rgba(255,255,255,0.2);
+    animation: floating 5s ease-in-out infinite; 
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(1deg); }
+}
+
+/* --- Sections --- */
+.features-section, #produk, #info { padding: 120px 8%; background: var(--bg-section-dark); }
+.section-header { text-align: center; margin-bottom: 70px; }
+.section-header h2 { font-size: 2.5rem; font-family: 'Plus Jakarta Sans'; font-weight: 800; margin-bottom: 20px; }
+
+/* --- Feature Cards --- */
+.grid-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+.feat-card { 
+    background: white; padding: 50px 40px; border-radius: 40px; 
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: var(--shadow-premium);
+}
+.feat-card:hover { transform: translateY(-15px); }
+.feat-card h3 { color: var(--primary-dark); font-size: 1.7rem; margin-bottom: 20px; font-weight: 800; }
+
+/* --- Product Cards --- */
+.grid-products { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 50px; }
+.prod-card { background: white; border-radius: 45px; overflow: hidden; box-shadow: var(--shadow-premium); transition: 0.4s; }
+.prod-img { width: 100%; height: 300px; object-fit: cover; }
+.prod-info { padding: 40px; }
+.price { font-size: 2.5rem; color: var(--primary-dark); font-weight: 800; display: block; margin-bottom: 15px; }
+.prod-title { font-weight: 800; font-size: 1.4rem; }
+.prod-sub { color: var(--text-sub); }
+
+.btn-wa { 
+    display: block; text-align: center; background: #16a34a; color: white !important; 
+    padding: 20px; border-radius: 20px; font-weight: 800; margin-top: 25px; 
+    transition: 0.3s; font-size: 1.1rem; 
+}
+.btn-wa:hover { background: #15803d; transform: scale(1.05); }
+
+/* --- Pakan Section --- */
+#pakan { padding: 120px 8%; background: white; }
+.pakan-container { 
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%); 
+    border-radius: 50px; padding: 80px 60px; color: white; position: relative; overflow: hidden; 
+}
+.pakan-container h2 { font-family: 'Plus Jakarta Sans'; font-size: 2.5rem; font-weight: 800; }
+.pakan-subtitle { font-size: 1.2rem; opacity: 0.8; }
+.pakan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 50px; }
+.pakan-item { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 40px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.2); }
+
+/* --- Info Section --- */
+.ship-card { 
+    background: white; border-radius: 50px; display: grid; 
+    grid-template-columns: 1.2fr 0.8fr; overflow: hidden; box-shadow: var(--shadow-premium);
+}
+.ship-info { padding: 80px; }
+.ship-info h2 { font-size: 2.5rem; margin-bottom: 30px; font-weight: 800; }
+.ship-list { list-style: none; }
+.ship-list li { 
+    margin-bottom: 20px; font-weight: 700; display: flex; 
+    align-items: center; gap: 20px; font-size: 1.1rem; 
+    padding: 20px 25px; background: #f8fafc; border-radius: 25px; transition: 0.3s;
+}
+.ship-list li:hover { background: #eff6ff; transform: translateX(10px); }
+.ship-list .icon { color: #16a34a; font-size: 32px; }
+.ship-img { background: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1000&auto=format&fit=crop') center/cover; }
+
+/* --- Footer & Floats --- */
+.wa-float { 
+    position: fixed; bottom: 40px; right: 40px; background: #16a34a; color: white !important; 
+    padding: 20px 35px; border-radius: 100px; font-weight: 800; z-index: 1000;
+    display: flex; align-items: center; gap: 15px; box-shadow: 0 20px 40px rgba(22, 163, 74, 0.4);
+    transition: 0.3s;
+}
+.wa-float:hover { background: #15803d; transform: scale(1.1); }
+
+footer { background: #020617; color: white; padding: 80px 8%; text-align: center; }
+footer h2 { margin-bottom: 15px; font-family: 'Plus Jakarta Sans'; font-size: 2rem; }
+
+/* --- Media Queries --- */
+@media (max-width: 992px) {
+    .nav-links { display: none; }
+    .hero { flex-direction: column; text-align: center; padding-top: 220px; }
+    .hero-image { order: -1; }
+    .logo img { height: 80px; }
+    .logo-text b { font-size: 1.2rem; }
+    .ship-card { grid-template-columns: 1fr; }
+    .ship-info { padding: 50px 30px; }
+    .ship-img { min-height: 300px; }
+    nav { min-height: 100px; }
+}
